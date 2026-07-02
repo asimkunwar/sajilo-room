@@ -48,6 +48,27 @@ class Property(models.Model):
     )
 
     available = models.BooleanField(default=True)
+    
+    # Amenities
+    wifi = models.BooleanField(default=False)
+
+    parking = models.BooleanField(default=False)
+
+    water_supply = models.BooleanField(default=True)
+
+    electricity = models.BooleanField(default=True)
+
+    security = models.BooleanField(default=False)
+
+    attached_bathroom = models.BooleanField(default=False)
+
+
+# Included in Rent
+    water_included = models.BooleanField(default=False)
+
+    electricity_included = models.BooleanField(default=False)
+
+    wifi_included = models.BooleanField(default=False)
 
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -57,6 +78,24 @@ class Property(models.Model):
         return self.title
     
     
-    class Meta:
+class Meta:
         verbose_name = "Property"
         verbose_name_plural = "Properties"
+        
+class PropertyImage(models.Model):
+    property = models.ForeignKey(
+        Property,
+        on_delete=models.CASCADE,
+        related_name="images"
+    )
+
+    image = models.ImageField(
+        upload_to="properties/"
+    )
+
+    is_cover = models.BooleanField(default=False)
+
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.property.title} Image"
